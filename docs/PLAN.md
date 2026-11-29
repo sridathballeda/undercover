@@ -155,12 +155,12 @@ The instructions tell the agent to read the claim, the policy and the claim hist
 
 **Why this way:** polling is the simplest way to show steps as they happen, and two seconds is quick enough to follow the agent.
 
-- [ ] Vitest tests: the activity panel renders steps and picks up a new one at the next poll; the sign-off panel appears only for a claim waiting for sign-off, sends the chosen handler's id and shows the result; the instructions page renders the Markdown.
-- [ ] An end-to-end test stands in for the agent through the API on CLM-1002: with the claim page open, it starts the claim, posts two steps and records a decision. The page shows In progress, then each step, then the decision with its reason and policy section, all without a reload.
-- [ ] An end-to-end test approves $3,750.00 on CLM-1003 through the API. The page shows Waiting for sign-off, and a `pay_claim` call through the API returns 409. Signing off as Dana Whitfield in the page then shows Decided, signed off by Dana Whitfield, paid $3,750.00.
-- [ ] An end-to-end test: the instructions page shows the instructions and the policy wording, with nothing to edit.
-- [ ] In the browser, with the Playwright MCP server: the activity panel, the sign-off panel and the instructions page match `docs/BRAND.md`.
-- [ ] `npm run check` passes.
+- [x] Vitest tests: the activity panel renders steps and picks up a new one at the next poll; the sign-off panel appears only for a claim waiting for sign-off, sends the chosen handler's id and shows the result; the instructions page renders the Markdown.
+- [x] An end-to-end test stands in for the agent through the API on CLM-1002: with the claim page open, it starts the claim, posts two steps and records a decision. The page shows In progress, then each step, then the decision with its reason and policy section, all without a reload.
+- [x] An end-to-end test approves $3,750.00 on CLM-1003 through the API. The page shows Waiting for sign-off, and a `pay_claim` call through the API returns 409. Signing off as Dana Whitfield in the page then shows Decided, signed off by Dana Whitfield, paid $3,750.00.
+- [x] An end-to-end test: the instructions page shows the instructions and the policy wording, with nothing to edit.
+- [x] In the browser, with the Playwright MCP server: the activity panel, the sign-off panel and the instructions page match `docs/BRAND.md`. (Checked from screenshots taken with Playwright's Chromium, light and dark, as in Phase 4.)
+- [x] `npm run check` passes.
 
 ## Phase 6: The pilot end to end
 

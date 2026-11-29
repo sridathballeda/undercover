@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import { Link, useParams } from "react-router";
+import { AgentActivity } from "./AgentActivity";
 import { api } from "./api";
 import {
   DECISION_LABELS,
@@ -9,9 +10,10 @@ import {
   money,
   sentence,
 } from "./format";
+import { SignOffPanel } from "./SignOffPanel";
 import { Problem, StatusBadge } from "./StatusBadge";
 import type { Claim, PlanLimits } from "./types";
-import { useData } from "./useData";
+import { POLL_MS, useData } from "./useData";
 
 const LIMITS: [keyof PlanLimits, string][] = [
   ["trip_cancellation_max", "Trip cancellation and interruption"],
@@ -235,7 +237,7 @@ function History({ customerId }: Readonly<{ customerId: string }>) {
 export function ClaimPage() {
   const { claimId = "" } = useParams();
   const load = useCallback(() => api.claim(claimId), [claimId]);
-  const { data: claim, failed } = useData(load);
+  const { data: claim, failed, setData } = useData(load, POLL_MS);
 
   if (failed) return <Problem />;
   if (!claim) return <p className="muted">Loading the claim</p>;
@@ -263,6 +265,17 @@ export function ClaimPage() {
         </div>
         <div className="stack">
           <DecisionPanel claim={claim} />
+          {claim.status === "waiting_for_sign_off" && claim.decision && (
+            <SignOffPanel
+              claim={claim}
+              payout={claim.decision.payout}
+              onSignedOff={setData}
+            />
+          )}
+          <AgentActivity
+            claimId={claim.claim_id}
+            working={claim.status === "in_progress"}
+          />
           <PolicyPanel policyId={claim.policy_id} />
           <History customerId={claim.customer_id} />
         </div>

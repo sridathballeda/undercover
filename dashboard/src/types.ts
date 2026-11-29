@@ -109,3 +109,28 @@ export interface PreviousClaim {
   outcome: string;
   amount_paid: number;
 }
+
+export interface Step {
+  step_id: number;
+  thread_id: string;
+  kind: "message" | "tool_call" | "tool_result";
+  label: string;
+  detail: string;
+  created_at: string;
+}
+
+export interface Handler {
+  handler_id: string;
+  name: string;
+  role: string;
+  can_approve_over_limit: boolean;
+}
+
+export interface Instructions {
+  text: string;
+}
+
+export interface PolicyWording {
+  version: string;
+  text: string;
+}

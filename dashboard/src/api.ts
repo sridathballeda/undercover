@@ -1,4 +1,13 @@
-import type { Claim, ClaimSummary, Policy, PreviousClaim } from "./types";
+import type {
+  Claim,
+  ClaimSummary,
+  Handler,
+  Instructions,
+  Policy,
+  PolicyWording,
+  PreviousClaim,
+  Step,
+} from "./types";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, init);
@@ -12,7 +21,17 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const api = {
   claims: () => request<ClaimSummary[]>("/api/claims"),
   claim: (claimId: string) => request<Claim>(`/api/claims/${claimId}`),
+  steps: (claimId: string) => request<Step[]>(`/api/claims/${claimId}/steps`),
   policy: (policyId: string) => request<Policy>(`/api/policies/${policyId}`),
   history: (customerId: string) =>
     request<PreviousClaim[]>(`/api/customers/${customerId}/claims`),
+  handlers: () => request<Handler[]>("/api/handlers"),
+  instructions: () => request<Instructions>("/api/instructions"),
+  policyWording: () => request<PolicyWording>("/api/policy-wording"),
+  signOff: (claimId: string, handlerId: string) =>
+    request<Claim>(`/api/claims/${claimId}/sign-off`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ handler_id: handlerId }),
+    }),
 };

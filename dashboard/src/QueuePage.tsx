@@ -3,7 +3,7 @@ import { api } from "./api";
 import { DECISION_LABELS, STATUSES, date, money, sentence } from "./format";
 import { Problem, StatusBadge } from "./StatusBadge";
 import type { ClaimSummary } from "./types";
-import { useData } from "./useData";
+import { POLL_MS, useData } from "./useData";
 
 function Outcome({ claim }: Readonly<{ claim: ClaimSummary }>) {
   if (!claim.decision) return null;
@@ -18,7 +18,7 @@ function Outcome({ claim }: Readonly<{ claim: ClaimSummary }>) {
 }
 
 export function QueuePage() {
-  const { data: claims, failed } = useData(api.claims);
+  const { data: claims, failed } = useData(api.claims, POLL_MS);
 
   if (failed) return <Problem />;
   if (!claims) return <p className="muted">Loading the queue</p>;

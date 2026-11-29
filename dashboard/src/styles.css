@@ -314,3 +314,134 @@ td.mono {
 dl.facts + table {
   margin-top: 1rem;
 }
+
+.working {
+  display: inline-block;
+  background: var(--marigold);
+  color: var(--midnight);
+  border-radius: 999px;
+  padding: 0.15rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin: 0 0 0.75rem;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  background: var(--well);
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+}
+
+.step .time {
+  color: var(--muted);
+  padding-top: 0.1rem;
+}
+
+.step p {
+  margin: 0.25rem 0 0;
+}
+
+.step summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.step pre {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0.5rem 0 0;
+  max-height: 20rem;
+  overflow: auto;
+}
+
+.step.refused {
+  background: var(--raspberry);
+  color: #ffffff;
+}
+
+.step.refused .time {
+  color: #ffffff;
+}
+
+.sign-off {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.sign-off label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+select,
+button {
+  font: inherit;
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  border: none;
+}
+
+select {
+  background: var(--well);
+  color: var(--ink);
+}
+
+button {
+  background: var(--sea-green);
+  color: var(--midnight);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.markdown h1 {
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.markdown h2 {
+  margin-top: 1.25rem;
+}
+
+.markdown li + li {
+  margin-top: 0.25rem;
+}
+
+.markdown code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--well);
+  border-radius: 6px;
+  padding: 0.05rem 0.35rem;
+}
+
+.markdown table {
+  margin: 0.75rem 0;
+}
+
+.markdown td:not(:first-child),
+.markdown th:not(:first-child) {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}

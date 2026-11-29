@@ -65,3 +65,10 @@ export function sentence(code: string): string {
 export function addOn(code: string): string {
   return ADD_ONS[code] ?? sentence(code);
 }
+
+const clockFormat = new Intl.DateTimeFormat("en-US", { timeStyle: "medium" });
+
+/** Format the time of day of a timestamp, such as 4:00:29 PM. */
+export function clock(isoTime: string): string {
+  return clockFormat.format(new Date(isoTime));
+}

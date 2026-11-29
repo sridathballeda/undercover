@@ -18,6 +18,7 @@ export function stubApi(routes: Routes) {
     const reply = routes[key];
     const body =
       typeof reply === "function" ? (reply as () => unknown)() : reply;
+    if (body instanceof Response) return Promise.resolve(body);
     return Promise.resolve(new Response(JSON.stringify(body)));
   });
   vi.stubGlobal("fetch", fetchMock);
@@ -142,5 +143,6 @@ export function claimRoutes(current: Claim | (() => Claim)): Routes {
     "GET /api/claims/CLM-1001": current,
     "GET /api/policies/POL-2001": policy,
     "GET /api/customers/CUS-3001/claims": history,
+    "GET /api/claims/CLM-1001/steps": [],
   };
 }
