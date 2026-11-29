@@ -168,11 +168,11 @@ The instructions tell the agent to read the claim, the policy and the claim hist
 
 **Why:** the stub-model tests show the parts fit together, and only a real model shows how the agent actually behaves on a claim.
 
-- [ ] After `npm run seed` and `npm run dev`, with CLM-1005's page open in the browser, `uv run -m agent CLM-1005` shows In progress, then each step as it happens, then the decision with its payout, a reason of two or three sentences and the policy section.
-- [ ] `uv run -m agent CLM-1003`: if the agent approves more than $1,000, the claim waits for sign-off with no payment, and any payment the agent tried shows as refused in the activity panel. Signing off in the browser then pays the claim.
-- [ ] The queue shows the right status for CLM-1001, CLM-1003 and CLM-1005, and Waiting for the rest.
-- [ ] `docs/STATUS.md` says what's built and how to run it: `npm run dev`, `npm run seed`, `uv run -m agent` and `npm run check`.
-- [ ] `npm run check` passes: ruff, pyright, pytest, ESLint, Prettier, tsc, vitest and Playwright.
+- [x] After `npm run seed` and `npm run dev`, with CLM-1005's page open in the browser, `uv run -m agent CLM-1005` shows In progress, then each step as it happens, then the decision with its payout, a reason of two or three sentences and the policy section.
+- [x] `uv run -m agent CLM-1003`: if the agent approves more than $1,000, the claim waits for sign-off with no payment, and any payment the agent tried shows as refused in the activity panel. Signing off in the browser then pays the claim. (The agent approved $3,750.00 and didn't try to pay. A payment through the API was refused with a 409 until sign-off.)
+- [x] The queue shows the right status for CLM-1001, CLM-1003 and CLM-1005, and Waiting for the rest.
+- [x] `docs/STATUS.md` says what's built and how to run it: `npm run dev`, `npm run seed`, `uv run -m agent` and `npm run check`.
+- [x] `npm run check` passes: ruff, pyright, pytest, ESLint, Prettier, tsc, vitest and Playwright.
 
 ## Not in this plan
 
