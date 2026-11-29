@@ -137,12 +137,12 @@ The instructions tell the agent to read the claim, the policy and the claim hist
 
 **Why this way:** react-router gives each claim its own link, which handlers can share. Plain CSS with tokens keeps the brand in one place without a styling library.
 
-- [ ] Vitest tests, with the API stubbed: the queue renders its rows, status counts and labels; the claim page renders each panel; money is formatted as $1,250.00; and a message shows when the backend can't be reached.
-- [ ] An end-to-end test: the queue shows 25 claims, all Waiting, and clicking CLM-1001 opens its page with the story, the items, the documents and the Premium policy.
-- [ ] An end-to-end test confirms the page background is `#F0F4F5` in light mode and `#04232E` in dark mode.
-- [ ] `npm run e2e` passes while `npm run dev` is running, and leaves the dev database as it was.
-- [ ] In the browser, with the Playwright MCP server, at http://localhost:5173: the queue and CLM-1001's page match `docs/BRAND.md`, with the right fonts and colors, rounded panels with no outlines, no lines along one edge or across the top, and ids and amounts in JetBrains Mono.
-- [ ] `npm run check:ts` passes with coverage of 80% or more.
+- [x] Vitest tests, with the API stubbed: the queue renders its rows, status counts and labels; the claim page renders each panel; money is formatted as $1,250.00; and a message shows when the backend can't be reached.
+- [x] An end-to-end test: the queue shows 25 claims with CLM-1001 Waiting, and clicking CLM-1001 opens its page with the story, the items, the documents and the Premium policy. (The other end-to-end tests change some claims as they run in parallel, so the browser check below confirms all 25 are Waiting on a fresh database.)
+- [x] An end-to-end test confirms the page background is `#F0F4F5` in light mode and `#04232E` in dark mode.
+- [x] `npm run e2e` passes while `npm run dev` is running, and leaves the dev database as it was.
+- [x] In the browser, with the Playwright MCP server, at http://localhost:5173: the queue shows all 25 claims Waiting on a fresh database, and the queue and CLM-1001's page match `docs/BRAND.md`, with the right fonts and colors, rounded panels with no outlines, no lines along one edge or across the top, and ids and amounts in JetBrains Mono. (Checked from screenshots taken with Playwright's Chromium, light and dark, because the Playwright MCP server wasn't loaded in this session.)
+- [x] `npm run check:ts` passes with coverage of 80% or more.
 
 ## Phase 5: The agent at work, sign-off and the instructions
 

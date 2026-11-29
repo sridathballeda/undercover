@@ -1,20 +1,21 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { App } from "./App";
+import { renderAt } from "./testing";
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
 });
 
-it("shows that the backend is up", async () => {
-  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}")));
-  render(<App />);
-  expect(await screen.findByText("Backend: up")).toBeDefined();
+it("says when a page doesn't exist", () => {
+  renderAt("/nowhere");
+  expect(screen.getByText("There's no page here.")).toBeDefined();
 });
 
-it("shows that the backend is down", async () => {
+it("says when the backend can't be reached", async () => {
   vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
-  render(<App />);
-  expect(await screen.findByText("Backend: down")).toBeDefined();
+  renderAt("/");
+  expect((await screen.findByRole("alert")).textContent).toContain(
+    "The backend can't be reached.",
+  );
 });
