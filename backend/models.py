@@ -168,3 +168,12 @@ class NewPayment(BaseModel):
 
 class NewSignOff(BaseModel):
     handler_id: str
+
+
+class Instructions(BaseModel):
+    text: str
+
+
+class PolicyWording(BaseModel):
+    version: str
+    text: str

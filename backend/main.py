@@ -4,6 +4,7 @@ import json
 import sqlite3
 from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated, Any
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -14,6 +15,7 @@ from backend.models import (
     ClaimSummary,
     Decision,
     Handler,
+    Instructions,
     NewDecision,
     NewPayment,
     NewSignOff,
@@ -21,11 +23,14 @@ from backend.models import (
     Payment,
     PlanLimits,
     Policy,
+    PolicyWording,
     PreviousClaim,
     SignOff,
     StartClaim,
     Step,
 )
+
+INSTRUCTIONS = Path(__file__).parent / "instructions.md"
 
 
 @asynccontextmanager
@@ -320,3 +325,18 @@ def sign_off(claim_id: str, request: NewSignOff, connection: Db) -> Claim:
             "UPDATE claims SET status = 'decided' WHERE claim_id = ?", (claim_id,)
         )
     return load_claim(connection, claim_id)
+
+
+@app.get("/api/instructions", operation_id="get_instructions")
+def get_instructions() -> Instructions:
+    """Get the agent's instructions."""
+    return Instructions(text=INSTRUCTIONS.read_text(encoding="utf-8"))
+
+
+@app.get("/api/policy-wording", operation_id="get_policy_wording")
+def get_policy_wording() -> PolicyWording:
+    """Get the policy wording the agent decides claims by."""
+    return PolicyWording(
+        version=db.company()["policy_wording_version"],
+        text=db.POLICY_WORDING.read_text(encoding="utf-8"),
+    )

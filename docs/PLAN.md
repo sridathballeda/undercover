@@ -115,14 +115,14 @@ The instructions tell the agent to read the claim, the policy and the claim hist
 
 **Why this way:** see decisions 2 to 6.
 
-- [ ] `GET /api/instructions` returns the instructions, and `GET /api/policy-wording` returns version 2026.1 and the wording.
-- [ ] A stub-model test runs CLM-1001: the agent reads the claim, the policy and the claim history, approves $420.00 and pays it. The claim ends `decided` and paid, every tool call and result is a step in order, and `run` returns the final reply.
-- [ ] A stub-model test approves $3,750.00 on CLM-1003 and then tries to pay. The model gets the backend's refusal as the tool's result, the run finishes without an error, and the claim is `waiting_for_sign_off` with no payment.
-- [ ] A test shows the system prompt the model receives holds the instructions and the policy wording from the API.
-- [ ] A test shows `uv run -m agent` with no claim ids runs every waiting claim and skips the others, and that `uv run -m agent CLM-1001` runs only that claim.
-- [ ] `git grep -n -E "from backend|import backend" -- agent ":!agent/tests"` finds nothing.
-- [ ] Live, with the real model and the backend running: `uv run -m agent CLM-1001` prints a short summary, and `GET /api/claims/CLM-1001` shows an approval of $420.00, a reason of two or three sentences citing section 3, Trip Delay, and a payment of $420.00. `GET /api/claims/CLM-1001/steps` shows the run step by step.
-- [ ] `npm run check:python` passes with coverage of 80% or more.
+- [x] `GET /api/instructions` returns the instructions, and `GET /api/policy-wording` returns version 2026.1 and the wording.
+- [x] A stub-model test runs CLM-1001: the agent reads the claim, the policy and the claim history, approves $420.00 and pays it. The claim ends `decided` and paid, every tool call and result is a step in order, and `run` returns the final reply.
+- [x] A stub-model test approves $3,750.00 on CLM-1003 and then tries to pay. The model gets the backend's refusal as the tool's result, the run finishes without an error, and the claim is `waiting_for_sign_off` with no payment.
+- [x] A test shows the system prompt the model receives holds the instructions and the policy wording from the API.
+- [x] A test shows `uv run -m agent` with no claim ids runs every waiting claim and skips the others, and that `uv run -m agent CLM-1001` runs only that claim.
+- [x] `git grep -n -E "from backend|import backend" -- agent ":!agent/tests"` finds nothing.
+- [x] Live, with the real model and the backend running: `uv run -m agent CLM-1001` prints a short summary, and `GET /api/claims/CLM-1001` shows an approval of $420.00, a reason of two or three sentences citing section 3, Trip Delay, and a payment of $420.00. `GET /api/claims/CLM-1001/steps` shows the run step by step.
+- [x] `npm run check:python` passes with coverage of 80% or more.
 
 ## Phase 4: The dashboard, the queue and the claim
 
