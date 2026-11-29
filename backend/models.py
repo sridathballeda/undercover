@@ -1,8 +1,8 @@
 """The shapes of the backend's requests and responses."""
 
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, model_validator
 
 Status = Literal["waiting", "in_progress", "waiting_for_sign_off", "decided"]
 DecisionKind = Literal["approve", "decline", "refer"]
@@ -122,3 +122,49 @@ class Handler(BaseModel):
     name: str
     role: str
     can_approve_over_limit: bool
+
+
+StepKind = Literal["message", "tool_call", "tool_result"]
+
+
+class Step(BaseModel):
+    step_id: int
+    thread_id: str
+    kind: StepKind
+    label: str
+    detail: str
+    created_at: str
+
+
+class NewStep(BaseModel):
+    thread_id: str = Field(min_length=1)
+    kind: StepKind
+    label: str = Field(min_length=1)
+    detail: str
+
+
+class StartClaim(BaseModel):
+    thread_id: str = Field(min_length=1)
+
+
+class NewDecision(BaseModel):
+    decision: DecisionKind
+    payout: float = Field(ge=0)
+    reason: str = Field(min_length=1)
+    policy_section: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def payout_only_when_approving(self) -> Self:
+        if self.decision == "approve" and self.payout == 0:
+            raise ValueError("An approval needs a payout above $0.")
+        if self.decision != "approve" and self.payout != 0:
+            raise ValueError("Only an approval has a payout. Use $0.")
+        return self
+
+
+class NewPayment(BaseModel):
+    amount: float = Field(gt=0)
+
+
+class NewSignOff(BaseModel):
+    handler_id: str

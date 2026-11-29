@@ -91,17 +91,17 @@ Unknown ids return 404, invalid inputs 422 and refusals 409, each with a message
 
 **Why now:** the rules are the part the business cares most about, and putting them in the backend before the agent exists means the agent can't get around them. Phase 3 then only has to call these operations.
 
-- [ ] `start_claim` on CLM-1001 moves it to `in_progress` and stores the thread id. Starting it again while in progress works. Starting a decided claim returns 409.
-- [ ] Two `record_step` calls, then `list_steps`, return both steps in order, each with its time, thread id, kind, label and detail.
-- [ ] `record_decision` approving $420.00 on CLM-1001 moves it to `decided`. A second decision returns 409, and so does a decision on a claim still waiting.
-- [ ] Declining or referring with a payout above $0, approving with $0, and an unknown decision each return 422.
-- [ ] `pay_claim` for $420.00 on CLM-1001 records the payment. Paying again returns 409, and so does a different amount or paying a declined claim.
-- [ ] Approving $3,750.00 on CLM-1003 moves it to `waiting_for_sign_off`. `pay_claim` for $3,750.00 then returns 409 with a message that the payout waits for a handler's sign-off, and `get_claim` shows no payment.
-- [ ] Approving exactly $1,000.00 moves the claim to `decided`, and it can be paid.
-- [ ] `sign_off` on CLM-1003 by HND-01 moves it to `decided`, records Dana Whitfield and the time, and pays $3,750.00. Signing off a claim that isn't waiting for sign-off returns 409, and an unknown handler returns 404.
-- [ ] A test with a lower limit in place of `data/company.json`'s shows the limit comes from the company settings.
-- [ ] Approving $1,234.56 returns a payout of exactly 1234.56.
-- [ ] `npm run check:python` passes with coverage of 80% or more.
+- [x] `start_claim` on CLM-1001 moves it to `in_progress` and stores the thread id. Starting it again while in progress works. Starting a decided claim returns 409.
+- [x] Two `record_step` calls, then `list_steps`, return both steps in order, each with its time, thread id, kind, label and detail.
+- [x] `record_decision` approving $420.00 on CLM-1001 moves it to `decided`. A second decision returns 409, and so does a decision on a claim still waiting.
+- [x] Declining or referring with a payout above $0, approving with $0, and an unknown decision each return 422.
+- [x] `pay_claim` for $420.00 on CLM-1001 records the payment. Paying again returns 409, and so does a different amount or paying a declined claim.
+- [x] Approving $3,750.00 on CLM-1003 moves it to `waiting_for_sign_off`. `pay_claim` for $3,750.00 then returns 409 with a message that the payout waits for a handler's sign-off, and `get_claim` shows no payment.
+- [x] Approving exactly $1,000.00 moves the claim to `decided`, and it can be paid.
+- [x] `sign_off` on CLM-1003 by HND-01 moves it to `decided`, records Dana Whitfield and the time, and pays $3,750.00. Signing off a claim that isn't waiting for sign-off returns 409, and an unknown handler returns 404.
+- [x] A test with a lower limit in place of `data/company.json`'s shows the limit comes from the company settings.
+- [x] Approving $1,234.56 returns a payout of exactly 1234.56.
+- [x] `npm run check:python` passes with coverage of 80% or more.
 
 ## Phase 3: The UnderCover Agent
 

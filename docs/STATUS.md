@@ -1,10 +1,10 @@
 # Status
 
-The claims pilot is being built from `docs/PLAN.md`. Done so far: Phase 1.
+The claims pilot is being built from `docs/PLAN.md`. Done so far: Phases 1 and 2.
 
 ## What's built
 
-- `backend/`: FastAPI and SQLite. The database is `backend/undercover.db`, created from `data/` on first start. Read operations for the claims queue, a claim in full, a policy with its plan's limits, a customer's claim history (no contact details) and the handlers.
+- `backend/`: FastAPI and SQLite. The database is `backend/undercover.db`, created from `data/` on first start. Read operations for the claims queue, a claim in full, a policy with its plan's limits, a customer's claim history (no contact details) and the handlers. The claim workflow: starting a claim, recording the agent's steps, recording a decision, paying and signing off. A payout over the limit in `data/company.json` ($1,000) waits for a handler's sign-off, and the payment operation refuses it until then.
 - `agent/`: the skeleton's entry point `run(claim_id, thread_id)`, with one tool that calls the health route.
 - `dashboard/`: one page that shows whether the backend is up.
 - `e2e/`: one test of that page.
