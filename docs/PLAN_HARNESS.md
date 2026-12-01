@@ -130,20 +130,20 @@ The queue instructions: list the waiting claims; write a to-do list with one ite
 
 **Why this way:** see decisions 1, 2, 5, 7, 8 and 9. The claim agent comes before the queue agent because the queue agent's only job is to hand claims to it.
 
-- [ ] `GET /api/instructions` returns the queue instructions and the claim instructions. `GET /api/policy-wording` returns 404.
-- [ ] A stub-model test of `run_claim` on CLM-1001: the agent reads the claim, the policy and the history, searches the documents, reads section 3 of the wording, approves $420.00 and pays it. The claim is `decided` and paid, its steps include "Reads section 3 of the policy wording" with the section's text, and the line is "CLM-1001: approved, $420.00, paid."
-- [ ] A test shows the claim agent's system prompt holds the claim instructions and the contents of both documents, and none of their text, such as "reasonable extra costs".
-- [ ] A model call that fails once is retried: the claim is decided and has no `failure` step.
-- [ ] A claim whose model keeps failing is `waiting` after its first try, with a `failure` step naming the error, and the line says it's back in the queue. Run again, it fails again and is `left_for_handler`.
-- [ ] A claim agent that stops without recording a decision, and one that keeps calling tools past 25 model calls, each count as a failure.
-- [ ] A model that fails after recording the decision leaves the claim decided with one decision. The failure is a step, the line gives the decision and what went wrong, and starting the claim again returns 409.
-- [ ] A blocked payment still goes back to the model as the backend's refusal, and the claim waits for sign-off with no payment.
-- [ ] The default model is `deepseek/deepseek-v4.1-flash` with low reasoning effort, and `MODEL_NAME` overrides it.
-- [ ] `uv run -m agent CLM-1001` works CLM-1001 in a run of its own with a cap of 1 and prints the line.
-- [ ] The instructions page shows both sets of instructions and the contents of both documents, with nothing to edit (vitest and an end-to-end test).
-- [ ] `git grep -n -E "from backend|import backend" -- agent ":!agent/tests"` and `git grep -n evals -- backend agent` find nothing.
-- [ ] Live, after `npm run seed` and with the backend running: `uv run -m agent CLM-1001` on DeepSeek decides CLM-1001 with a reason of two or three sentences and a section, and `GET /api/claims/CLM-1001/steps` shows the sections it read.
-- [ ] `npm run check` passes.
+- [x] `GET /api/instructions` returns the queue instructions and the claim instructions. `GET /api/policy-wording` returns 404.
+- [x] A stub-model test of `run_claim` on CLM-1001: the agent reads the claim, the policy and the history, searches the documents, reads section 3 of the wording, approves $420.00 and pays it. The claim is `decided` and paid, its steps include "Reads section 3 of the policy wording" with the section's text, and the line is "CLM-1001: approved, $420.00, paid."
+- [x] A test shows the claim agent's system prompt holds the claim instructions and the contents of both documents, and none of their text, such as "reasonable extra costs".
+- [x] A model call that fails once is retried: the claim is decided and has no `failure` step.
+- [x] A claim whose model keeps failing is `waiting` after its first try, with a `failure` step naming the error, and the line says it's back in the queue. Run again, it fails again and is `left_for_handler`.
+- [x] A claim agent that stops without recording a decision, and one that keeps calling tools past 25 model calls, each count as a failure.
+- [x] A model that fails after recording the decision leaves the claim decided with one decision. The failure is a step, the line gives the decision and what went wrong, and starting the claim again returns 409.
+- [x] A blocked payment still goes back to the model as the backend's refusal, and the claim waits for sign-off with no payment.
+- [x] The default model is `deepseek/deepseek-v4.1-flash` with low reasoning effort, and `MODEL_NAME` overrides it.
+- [x] `uv run -m agent CLM-1001` works CLM-1001 in a run of its own with a cap of 1 and prints the line.
+- [x] The instructions page shows both sets of instructions and the contents of both documents, with nothing to edit (vitest and an end-to-end test).
+- [x] `git grep -n -E "from backend|import backend" -- agent ":!agent/tests"` and `git grep -n evals -- backend agent` find nothing.
+- [x] Live, after `npm run seed` and with the backend running: `uv run -m agent CLM-1001` on DeepSeek decides CLM-1001 with a reason of two or three sentences and a section, and `GET /api/claims/CLM-1001/steps` shows the sections it read. (It approved $420.00 and paid it, citing "Policy wording, section 3, Trip Delay", after reading 12 sections of the wording and the manual, in 24 seconds.)
+- [x] `npm run check` passes.
 
 ## Phase 4: The queue agent
 

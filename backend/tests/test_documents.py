@@ -53,3 +53,10 @@ def test_search(client):
 
 def test_search_with_no_matches(client):
     assert search(client, "submarine") == []
+
+
+def test_instructions(client):
+    instructions = client.get("/api/instructions").json()
+    assert instructions["queue"].startswith("# The UnderCover Agent: running the queue")
+    assert instructions["claim"].startswith("# The UnderCover Agent: working a claim")
+    assert client.get("/api/policy-wording").status_code == 404

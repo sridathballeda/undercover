@@ -1,10 +1,10 @@
 import type {
   Claim,
   ClaimSummary,
+  DocumentContents,
   Handler,
   Instructions,
   Policy,
-  PolicyWording,
   PreviousClaim,
   Step,
 } from "./types";
@@ -27,7 +27,7 @@ export const api = {
     request<PreviousClaim[]>(`/api/customers/${customerId}/claims`),
   handlers: () => request<Handler[]>("/api/handlers"),
   instructions: () => request<Instructions>("/api/instructions"),
-  policyWording: () => request<PolicyWording>("/api/policy-wording"),
+  documents: () => request<DocumentContents[]>("/api/documents"),
   signOff: (claimId: string, handlerId: string) =>
     request<Claim>(`/api/claims/${claimId}/sign-off`, {
       method: "POST",

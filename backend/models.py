@@ -181,12 +181,8 @@ class NewSignOff(BaseModel):
 
 
 class Instructions(BaseModel):
-    text: str
-
-
-class PolicyWording(BaseModel):
-    version: str
-    text: str
+    queue: str
+    claim: str
 
 
 class SectionTitle(BaseModel):

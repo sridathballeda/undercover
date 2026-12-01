@@ -127,10 +127,13 @@ export interface Handler {
 }
 
 export interface Instructions {
-  text: string;
+  queue: string;
+  claim: string;
 }
 
-export interface PolicyWording {
+export interface DocumentContents {
+  document_id: string;
+  title: string;
   version: string;
-  text: string;
+  sections: { number: string; title: string }[];
 }

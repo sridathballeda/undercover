@@ -9,7 +9,6 @@ from typing import Any
 
 DATA = Path(__file__).parent.parent / "data"
 COMPANY = DATA / "company.json"
-POLICY_WORDING = DATA / "policy_wording.md"
 DEFAULT_PATH = Path(__file__).parent / "undercover.db"
 
 SCHEMA = """

@@ -29,7 +29,6 @@ from backend.models import (
     Payment,
     PlanLimits,
     Policy,
-    PolicyWording,
     PreviousClaim,
     Run,
     SearchResult,
@@ -40,7 +39,7 @@ from backend.models import (
     Todo,
 )
 
-INSTRUCTIONS = Path(__file__).parent / "instructions.md"
+INSTRUCTIONS = Path(__file__).parent / "instructions"
 MAX_TRIES = 2
 STOPPED = "The run working on this claim stopped before it finished."
 
@@ -496,14 +495,8 @@ def read_section(document_id: str, number: str) -> Section:
 
 @app.get("/api/instructions", operation_id="get_instructions")
 def get_instructions() -> Instructions:
-    """Get the agent's instructions."""
-    return Instructions(text=INSTRUCTIONS.read_text(encoding="utf-8"))
-
-
-@app.get("/api/policy-wording", operation_id="get_policy_wording")
-def get_policy_wording() -> PolicyWording:
-    """Get the policy wording the agent decides claims by."""
-    return PolicyWording(
-        version=db.company()["policy_wording_version"],
-        text=db.POLICY_WORDING.read_text(encoding="utf-8"),
+    """Get the agent's instructions for running the queue and for working a claim."""
+    return Instructions(
+        queue=(INSTRUCTIONS / "queue.md").read_text(encoding="utf-8"),
+        claim=(INSTRUCTIONS / "claim.md").read_text(encoding="utf-8"),
     )
