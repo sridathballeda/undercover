@@ -188,11 +188,11 @@ The queue instructions: list the waiting claims; write a to-do list with one ite
 
 **Why:** the stub-model tests show the parts fit together, and only a real model shows how the agent plans, looks things up and recovers.
 
-- [ ] After `npm run seed` and `npm run dev`, with the queue page open, `uv run -m agent --max 5` works five claims on its own. The to-do list appears, fills in and is ticked off as it goes, the five claims leave Waiting, the other 20 stay Waiting, and the summary appears when the run finishes.
-- [ ] Each of the five claims' pages shows its steps, including the searches and the sections read, and its decision with a reason and a section.
-- [ ] Anything the trial turns up is fixed and noted here.
-- [ ] `docs/SPEC.md`, `docs/TECH_STACK.md` and `docs/STATUS.md` describe the product as it now is.
-- [ ] `npm run check` passes: ruff, pyright, pytest, ESLint, Prettier, tsc, vitest and Playwright.
+- [x] After `npm run seed` and `npm run dev`, with the queue page open, `uv run -m agent --max 5` works five claims on its own. The to-do list appears, fills in and is ticked off as it goes, the five claims leave Waiting, the other 20 stay Waiting, and the summary appears when the run finishes. (It worked CLM-1001, 1008, 1011, 1018 and 1010 in 2 minutes 15 seconds. A headless browser on the queue page recorded the list appearing with CLM-1001 in progress, then each item ticked off in turn, then the summary.)
+- [x] Each of the five claims' pages shows its steps, including the searches and the sections read, and its decision with a reason and a section.
+- [x] Anything the trial turns up is fixed and noted here. (The trial needed no new fixes: the two that Phase 4's live runs found were already in the queue instructions. Each claim agent read 10 to 12 of the 26 sections, mostly the ones its instructions name. That is thorough rather than wasteful, and narrowing it is worth measuring against the handlers' decisions before changing it.)
+- [x] `docs/SPEC.md`, `docs/TECH_STACK.md` and `docs/STATUS.md` describe the product as it now is.
+- [x] `npm run check` passes: ruff, pyright, pytest, ESLint, Prettier, tsc, vitest and Playwright.
 
 ## Not in this plan
 
