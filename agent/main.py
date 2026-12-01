@@ -165,12 +165,22 @@ def record_step(
         ).raise_for_status()
 
 
-def run(claim_id: str, thread_id: str, llm: BaseChatModel | None = None) -> str:
+def start_run(max_claims: int) -> str:
+    """Start a run that may take up to max_claims claims, and return its id."""
+    with backend() as client:
+        response = client.post("/api/runs", json={"max_claims": max_claims})
+    return response.raise_for_status().json()["run_id"]
+
+
+def run(
+    claim_id: str, run_id: str, thread_id: str, llm: BaseChatModel | None = None
+) -> str:
     """Run the agent on one claim, recording each step, and return its final reply."""
     prompt = system_prompt()
     with backend() as client:
         client.post(
-            f"/api/claims/{claim_id}/start", json={"thread_id": thread_id}
+            f"/api/claims/{claim_id}/start",
+            json={"run_id": run_id, "thread_id": thread_id},
         ).raise_for_status()
     record_step(claim_id, thread_id, "message", "Starts", f"Thread {thread_id}")
     agent = create_agent(llm or model(), tools=TOOLS, system_prompt=prompt)

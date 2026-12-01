@@ -57,7 +57,7 @@ def test_run_decides_and_pays_a_claim(client):
         ),
         AIMessage(content="Approved CLM-1001 for $420.00 and paid it."),
     )
-    reply = main.run("CLM-1001", "thread-1", model)
+    reply = main.run("CLM-1001", main.start_run(25), "thread-1", model)
     assert reply == "Approved CLM-1001 for $420.00 and paid it."
     claim = client.get("/api/claims/CLM-1001").json()
     assert claim["status"] == "decided"
@@ -86,7 +86,7 @@ def test_run_decides_and_pays_a_claim(client):
 
 def test_the_model_gets_the_instructions_and_the_policy_wording(client):
     model = stub(AIMessage(content="Done."))
-    main.run("CLM-1001", "thread-1", model)
+    main.run("CLM-1001", main.start_run(25), "thread-1", model)
     system = model.seen[0][0]
     instructions = client.get("/api/instructions").json()["text"]
     wording = client.get("/api/policy-wording").json()
@@ -107,7 +107,9 @@ def test_a_blocked_payment_goes_back_to_the_model(client):
         ),
         AIMessage(content="Approved CLM-1003. The payout waits for sign-off."),
     )
-    assert main.run("CLM-1003", "thread-1", model).endswith("waits for sign-off.")
+    assert main.run("CLM-1003", main.start_run(25), "thread-1", model).endswith(
+        "waits for sign-off."
+    )
     claim = client.get("/api/claims/CLM-1003").json()
     assert claim["status"] == "waiting_for_sign_off"
     assert claim["payment"] is None
@@ -130,10 +132,22 @@ def test_steps_from_other_messages():
 
 
 def test_command_line_works_the_waiting_claims(monkeypatch, capsys, client):
-    client.post("/api/claims/CLM-1001/start", json={"thread_id": "earlier"})
+    client.post(
+        "/api/claims/CLM-1001/start",
+        json={"run_id": main.start_run(1), "thread_id": "earlier"},
+    )
+    client.post(
+        "/api/claims/CLM-1001/decision",
+        json={
+            "decision": "refer",
+            "payout": 0,
+            "reason": "A document is missing.",
+            "policy_section": "Section 3, Trip Delay",
+        },
+    )
     runs = []
     monkeypatch.setattr(cli, "backend", lambda: TestClient(app))
-    monkeypatch.setattr(cli, "run", lambda c, t: runs.append(c) or f"Decided {c}.")
+    monkeypatch.setattr(cli, "run", lambda c, r, t: runs.append(c) or f"Decided {c}.")
     cli.main([])
     assert runs == [f"CLM-{n}" for n in range(1002, 1026)]
     assert capsys.readouterr().out.startswith("CLM-1002: Decided CLM-1002.\n")

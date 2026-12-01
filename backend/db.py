@@ -13,12 +13,22 @@ POLICY_WORDING = DATA / "policy_wording.md"
 DEFAULT_PATH = Path(__file__).parent / "undercover.db"
 
 SCHEMA = """
+CREATE TABLE runs (
+    run_id TEXT PRIMARY KEY,
+    max_claims INTEGER NOT NULL,
+    started_at TEXT NOT NULL,
+    finished_at TEXT,
+    summary TEXT,
+    todos TEXT NOT NULL
+);
 CREATE TABLE claims (
     claim_id TEXT PRIMARY KEY,
     policy_id TEXT NOT NULL,
     customer_id TEXT NOT NULL,
     status TEXT NOT NULL,
+    run_id TEXT REFERENCES runs,
     thread_id TEXT,
+    tries INTEGER NOT NULL,
     record TEXT NOT NULL
 );
 CREATE TABLE policies (policy_id TEXT PRIMARY KEY, record TEXT NOT NULL);
@@ -95,7 +105,7 @@ def seed() -> dict[str, int]:
     with db:
         db.executescript(SCHEMA)
         db.executemany(
-            "INSERT INTO claims VALUES (?, ?, ?, 'waiting', NULL, ?)", claims
+            "INSERT INTO claims VALUES (?, ?, ?, 'waiting', NULL, NULL, 0, ?)", claims
         )
         for table, rows in records.items():
             db.executemany(f"INSERT INTO {table} VALUES (?, ?)", rows)  # noqa: S608

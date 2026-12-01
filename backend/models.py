@@ -4,7 +4,9 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, Field, model_validator
 
-Status = Literal["waiting", "in_progress", "waiting_for_sign_off", "decided"]
+Status = Literal[
+    "waiting", "in_progress", "waiting_for_sign_off", "decided", "left_for_handler"
+]
 DecisionKind = Literal["approve", "decline", "refer"]
 
 
@@ -66,7 +68,9 @@ class Claim(BaseModel):
     amount_claimed: float
     documents: list[Document]
     status: Status
+    run_id: str | None
     thread_id: str | None
+    tries: int
     decision: Decision | None
     sign_off: SignOff | None
     payment: Payment | None
@@ -124,7 +128,7 @@ class Handler(BaseModel):
     can_approve_over_limit: bool
 
 
-StepKind = Literal["message", "tool_call", "tool_result"]
+StepKind = Literal["message", "tool_call", "tool_result", "failure"]
 
 
 class Step(BaseModel):
@@ -144,7 +148,13 @@ class NewStep(BaseModel):
 
 
 class StartClaim(BaseModel):
+    run_id: str = Field(min_length=1)
     thread_id: str = Field(min_length=1)
+
+
+class NewFailure(BaseModel):
+    thread_id: str = Field(min_length=1)
+    error: str = Field(min_length=1)
 
 
 class NewDecision(BaseModel):
@@ -177,3 +187,33 @@ class Instructions(BaseModel):
 class PolicyWording(BaseModel):
     version: str
     text: str
+
+
+TodoStatus = Literal["to_do", "in_progress", "done", "left_for_handler"]
+
+
+class Todo(BaseModel):
+    content: str = Field(min_length=1)
+    status: TodoStatus
+
+
+class NewRun(BaseModel):
+    max_claims: int = Field(ge=1)
+
+
+class NewTodos(BaseModel):
+    todos: list[Todo]
+
+
+class NewSummary(BaseModel):
+    summary: str = Field(min_length=1)
+
+
+class Run(BaseModel):
+    run_id: str
+    max_claims: int
+    started_at: str
+    finished_at: str | None
+    summary: str | None
+    todos: list[Todo]
+    waiting_within_cap: list[str]

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { startClaim } from "./agent";
 
 // Stands in for the agent through the API, since tests never call a model.
 test("the claim page follows the agent step by step", async ({
@@ -12,9 +13,7 @@ test("the claim page follows the agent step by step", async ({
     page.getByText("The agent hasn't started on this claim."),
   ).toBeVisible();
 
-  expect((await request.post(`${claim}/start`, { data: thread })).ok()).toBe(
-    true,
-  );
+  await startClaim(request, "CLM-1002");
   await expect(page.locator(".id-line").getByText("In progress")).toBeVisible();
   await expect(
     page.getByText("The agent is working on this claim."),

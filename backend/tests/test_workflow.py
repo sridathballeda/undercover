@@ -6,7 +6,14 @@ from backend import db
 
 
 def start(client, claim_id, thread_id="thread-1"):
-    return client.post(f"/api/claims/{claim_id}/start", json={"thread_id": thread_id})
+    """Start a claim in the latest run, starting a run of 25 if there is none."""
+    run = client.get("/api/runs/latest").json() or (
+        client.post("/api/runs", json={"max_claims": 25}).json()
+    )
+    return client.post(
+        f"/api/claims/{claim_id}/start",
+        json={"run_id": run["run_id"], "thread_id": thread_id},
+    )
 
 
 def decide(client, claim_id, decision="approve", payout=420.0):
@@ -35,7 +42,12 @@ def test_start_claim(client):
     claim = start(client, "CLM-1001").json()
     assert claim["status"] == "in_progress"
     assert claim["thread_id"] == "thread-1"
-    assert start(client, "CLM-1001", "thread-2").json()["thread_id"] == "thread-2"
+    assert claim["tries"] == 1
+    response = start(client, "CLM-1001", "thread-2")
+    assert response.status_code == 409
+    assert response.json()["detail"] == (
+        "CLM-1001 is in progress, so it can't be started."
+    )
     decide(client, "CLM-1001")
     response = start(client, "CLM-1001")
     assert response.status_code == 409

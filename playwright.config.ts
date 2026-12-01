@@ -7,6 +7,12 @@ export default defineConfig({
   outputDir: "e2e/test-results",
   reporter: "list",
   use: { baseURL: "http://localhost:5174" },
+  // The tests share one run, started once before they begin, because starting
+  // a run puts back claims left in progress by tests running in parallel.
+  projects: [
+    { name: "setup", testMatch: "run.setup.ts" },
+    { name: "e2e", dependencies: ["setup"] },
+  ],
   webServer: [
     {
       command:

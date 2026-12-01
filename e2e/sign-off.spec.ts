@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
+import { startClaim } from "./agent";
 
 test("a payout over $1,000 is paid only after a handler signs off", async ({
   page,
   request,
 }) => {
   const claim = "/api/claims/CLM-1003";
-  await request.post(`${claim}/start`, { data: { thread_id: "e2e-thread" } });
+  await startClaim(request, "CLM-1003");
   await request.post(`${claim}/decision`, {
     data: {
       decision: "approve",

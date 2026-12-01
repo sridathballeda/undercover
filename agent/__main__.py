@@ -7,7 +7,7 @@ waiting claim in the queue in turn.
 import sys
 import uuid
 
-from agent.main import backend, run
+from agent.main import backend, run, start_run
 
 
 def waiting_claims() -> list[str]:
@@ -18,8 +18,10 @@ def waiting_claims() -> list[str]:
 
 
 def main(claim_ids: list[str]) -> None:
-    for claim_id in claim_ids or waiting_claims():
-        print(f"{claim_id}: {run(claim_id, str(uuid.uuid4()))}", flush=True)
+    claim_ids = claim_ids or waiting_claims()
+    run_id = start_run(len(claim_ids))
+    for claim_id in claim_ids:
+        print(f"{claim_id}: {run(claim_id, run_id, str(uuid.uuid4()))}", flush=True)
 
 
 if __name__ == "__main__":
