@@ -103,10 +103,16 @@ function Payout({ claim }: Readonly<{ claim: Claim }>) {
   return <p>Not paid yet.</p>;
 }
 
+/** The decision's color, or Raspberry for a claim left for a handler. */
+function tone(claim: Claim): string {
+  if (claim.decision) return ` filled ${claim.decision.decision}`;
+  return claim.status === "left_for_handler" ? " filled left_for_handler" : "";
+}
+
 function DecisionPanel({ claim }: Readonly<{ claim: Claim }>) {
   const { decision, sign_off: signOff } = claim;
   return (
-    <section className="panel">
+    <section className={`panel decision${tone(claim)}`}>
       <h2>The agent's decision</h2>
       {decision ? (
         <>

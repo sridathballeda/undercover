@@ -52,6 +52,15 @@ it("shows the run's to-do list as it goes, then its summary", async () => {
   expect(panel().getByText("Left for a handler").className).toBe(
     "badge left_for_handler",
   );
+  expect(panel().getByText("1 of 4 done, 1 left for a handler")).toBeDefined();
+  expect(
+    Array.from(panel().getByTestId("bar").children, (part) => part.className),
+  ).toEqual([
+    "segment done",
+    "segment in_progress",
+    "segment to_do",
+    "segment left_for_handler",
+  ]);
 
   run = {
     ...working,
@@ -62,6 +71,7 @@ it("shows the run's to-do list as it goes, then its summary", async () => {
   await vi.advanceTimersByTimeAsync(2000);
   expect(await panel().findByText("4")).toBeDefined();
   expect(panel().getByText("4").tagName).toBe("STRONG");
+  expect(panel().getByText("4 of 4 done")).toBeDefined();
   expect(panel().getAllByText("Done")).toHaveLength(4);
   expect(panel().getByText(/Finished/)).toBeDefined();
   expect(

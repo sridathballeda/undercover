@@ -20,6 +20,12 @@ function panel(name: string) {
   return within(heading.closest("section") ?? document.body);
 }
 
+/** The classes on the decision panel, which give it its decision's color. */
+function decisionColor() {
+  const heading = screen.getByRole("heading", { name: "The agent's decision" });
+  return heading.closest("section")?.className;
+}
+
 it("shows a claim in full", async () => {
   stubApi(claimRoutes(claim));
   renderAt("/claims/CLM-1001");
@@ -43,6 +49,7 @@ it("shows a claim in full", async () => {
       "The agent hasn't decided this claim yet.",
     ),
   ).toBeDefined();
+  expect(decisionColor()).toBe("panel decision");
 
   const policyPanel = await screen.findByRole("heading", {
     name: "The policy",
@@ -69,6 +76,7 @@ it("shows the agent's decision and the payment", async () => {
   expect(decision.getByText(approved.decision?.reason ?? "")).toBeDefined();
   expect(decision.getByText("Section 3, Trip Delay")).toBeDefined();
   expect(decision.getByText(/^Paid/).textContent).toContain("$420.00");
+  expect(decisionColor()).toBe("panel decision filled approve");
 });
 
 it("shows a payout waiting for sign-off, and one signed off", async () => {
@@ -120,6 +128,7 @@ it("shows a declined claim with no payment and a customer with no history", asyn
   });
   renderAt("/claims/CLM-1001");
   expect(await screen.findByText("Declined")).toBeDefined();
+  expect(decisionColor()).toBe("panel decision filled decline");
   expect(screen.queryByText(/^Paid/)).toBeNull();
   expect(await screen.findByText("No earlier claims.")).toBeDefined();
   expect(await screen.findByText("None")).toBeDefined();

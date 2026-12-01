@@ -128,9 +128,11 @@ it("shows a failure and a claim left for a handler", async () => {
     activity().getByText("TimeoutError: The model took too long to reply."),
   ).toBeDefined();
   expect(
-    screen.getByText(
-      "The agent couldn't decide this claim after two tries, so it's left for a handler.",
-    ),
-  ).toBeDefined();
+    screen
+      .getByText(
+        "The agent couldn't decide this claim after two tries, so it's left for a handler.",
+      )
+      .closest("section")?.className,
+  ).toBe("panel decision filled left_for_handler");
   expect(screen.getAllByText("Left for a handler").length).toBeGreaterThan(0);
 });

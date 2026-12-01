@@ -8,6 +8,11 @@ export function App() {
     <div className="app">
       <header className="top">
         <Link to="/" className="brand">
+          <span className="mark" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
           UnderCover
         </Link>
         <span className="tagline">Claims desk</span>

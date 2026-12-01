@@ -14,6 +14,7 @@
   --accent: #037a5b;
   --well: #f0f4f5;
   --row: #e3ebed;
+  --link: #0b6e8f;
 
   --sans: "Instrument Sans", system-ui, sans-serif;
   --serif: "Instrument Serif", Georgia, serif;
@@ -31,6 +32,7 @@
     --accent: #5ef0c6;
     --well: #0b2f3b;
     --row: #12323c;
+    --link: #6fcbe9;
   }
 }
 
@@ -70,6 +72,11 @@ a {
   color: inherit;
 }
 
+main a {
+  color: var(--link);
+  font-weight: 500;
+}
+
 .app {
   max-width: 1280px;
   margin: 0 auto;
@@ -84,9 +91,35 @@ a {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-size: 1.4rem;
   font-weight: 700;
   text-decoration: none;
+}
+
+.mark {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.mark span {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+
+.mark span:nth-child(1) {
+  background: var(--sea-green);
+}
+
+.mark span:nth-child(2) {
+  background: var(--marigold);
+}
+
+.mark span:nth-child(3) {
+  background: var(--coral);
 }
 
 .tagline {
@@ -109,8 +142,13 @@ a {
   font-weight: 500;
 }
 
-.top nav a.active {
+.top nav a:hover {
   background: var(--panel);
+}
+
+.top nav a.active {
+  background: var(--sea-green);
+  color: var(--midnight);
 }
 
 .panel {
@@ -141,6 +179,38 @@ a {
   padding: 0.75rem 1rem;
 }
 
+/* Each state's brand color and the text that goes on it. Badges, counts,
+   the run's progress and the agent's decision fill with them. */
+.waiting,
+.to_do {
+  --fill: var(--cerulean);
+  --on-fill: #ffffff;
+}
+
+.in_progress,
+.refer {
+  --fill: var(--marigold);
+  --on-fill: var(--midnight);
+}
+
+.waiting_for_sign_off,
+.decline {
+  --fill: var(--coral);
+  --on-fill: var(--midnight);
+}
+
+.decided,
+.done,
+.approve {
+  --fill: var(--sea-green);
+  --on-fill: var(--midnight);
+}
+
+.left_for_handler {
+  --fill: var(--raspberry);
+  --on-fill: #ffffff;
+}
+
 .badge {
   display: inline-block;
   padding: 0.15rem 0.65rem;
@@ -148,35 +218,24 @@ a {
   font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
-  color: var(--midnight);
+  background: var(--fill, var(--row));
+  color: var(--on-fill, var(--ink));
 }
 
-.badge.waiting {
-  background: var(--cerulean);
-  color: #ffffff;
+.panel.filled {
+  background: var(--fill);
+  color: var(--on-fill);
 }
 
-.badge.in_progress {
-  background: var(--marigold);
+.panel.filled h2,
+.panel.filled .muted,
+.panel.filled dt {
+  color: inherit;
 }
 
-.badge.waiting_for_sign_off {
-  background: var(--coral);
-}
-
-.badge.decided,
-.badge.done {
-  background: var(--sea-green);
-}
-
-.badge.to_do {
-  background: var(--cerulean);
-  color: #ffffff;
-}
-
-.badge.left_for_handler {
-  background: var(--raspberry);
-  color: #ffffff;
+.panel.filled .muted,
+.panel.filled dt {
+  opacity: 0.8;
 }
 
 .counts {
@@ -188,14 +247,19 @@ a {
 
 .count {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.25rem;
   justify-items: start;
+}
+
+.count .label {
+  font-weight: 600;
 }
 
 .count .number {
   font-family: var(--mono);
-  font-size: 2rem;
+  font-size: 2.5rem;
   font-weight: 500;
+  line-height: 1.1;
 }
 
 table {
@@ -347,7 +411,7 @@ dl.facts + table {
 
 .step {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
+  grid-template-columns: 7.5rem minmax(0, 1fr);
   gap: 0.75rem;
   background: var(--well);
   border-radius: 10px;
@@ -357,6 +421,33 @@ dl.facts + table {
 .step .time {
   color: var(--muted);
   padding-top: 0.1rem;
+}
+
+.step .time::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  margin-right: 0.45rem;
+  background: var(--fill);
+}
+
+.step.message {
+  --fill: var(--marigold);
+}
+
+.step.tool_call {
+  --fill: var(--cerulean);
+}
+
+.step.tool_result {
+  --fill: var(--sea-green);
+}
+
+.step.refused,
+.step.failure {
+  --fill: #ffffff;
 }
 
 .step p {
@@ -391,6 +482,27 @@ dl.facts + table {
 
 .run {
   margin-bottom: 1.25rem;
+}
+
+.tally {
+  margin: 0.25rem 0 0.4rem;
+  font-weight: 600;
+}
+
+.bar {
+  display: flex;
+  gap: 0.25rem;
+  height: 0.75rem;
+}
+
+.segment {
+  flex: 1;
+  border-radius: 999px;
+  background: var(--fill);
+}
+
+.segment.to_do {
+  --fill: var(--row);
 }
 
 .todos {
@@ -469,6 +581,11 @@ button:disabled {
 
 .markdown li + li {
   margin-top: 0.25rem;
+}
+
+.markdown li::marker {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .markdown code {

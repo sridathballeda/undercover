@@ -1,6 +1,13 @@
 import { Link } from "react-router";
 import { api } from "./api";
-import { DECISION_LABELS, STATUSES, date, money, sentence } from "./format";
+import {
+  DECISION_LABELS,
+  STATUSES,
+  STATUS_LABELS,
+  date,
+  money,
+  sentence,
+} from "./format";
 import { RunPanel } from "./RunPanel";
 import { Problem, StatusBadge } from "./StatusBadge";
 import type { ClaimSummary } from "./types";
@@ -29,8 +36,8 @@ export function QueuePage() {
       <h1>Claims queue</h1>
       <section className="counts" aria-label="Where the claims stand">
         {STATUSES.map((status) => (
-          <div className="panel count" key={status}>
-            <StatusBadge status={status} />
+          <div className={`panel filled count ${status}`} key={status}>
+            <span className="label">{STATUS_LABELS[status]}</span>
             <span className="number" data-testid={`count-${status}`}>
               {claims.filter((claim) => claim.status === status).length}
             </span>

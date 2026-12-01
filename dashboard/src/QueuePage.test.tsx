@@ -1,5 +1,6 @@
 import { cleanup, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
+import { STATUSES, STATUS_LABELS } from "./format";
 import { renderAt, stubApi, summary } from "./testing";
 
 afterEach(() => {
@@ -41,6 +42,11 @@ it("shows the queue with where each claim stands", async () => {
   );
   expect(screen.getByTestId("count-decided").textContent).toBe("2");
   expect(screen.getByTestId("count-left_for_handler").textContent).toBe("1");
+  for (const status of STATUSES) {
+    const tile = screen.getByTestId(`count-${status}`).parentElement;
+    expect(tile?.className).toBe(`panel filled count ${status}`);
+    expect(tile?.textContent).toContain(STATUS_LABELS[status]);
+  }
 
   const rows = screen.getAllByRole("row").slice(1);
   expect(rows).toHaveLength(5);
