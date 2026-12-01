@@ -56,10 +56,14 @@ async function chooseDana() {
 }
 
 it("signs off a payout over the limit and shows it paid", async () => {
+  let current = waiting;
   const fetchMock = stubApi({
-    ...claimRoutes(waiting),
+    ...claimRoutes(() => current),
     "GET /api/handlers": handlers,
-    "POST /api/claims/CLM-1001/sign-off": signedOff,
+    "POST /api/claims/CLM-1001/sign-off": () => {
+      current = signedOff;
+      return signedOff;
+    },
   });
   renderAt("/claims/CLM-1001");
   fireEvent.click(await chooseDana());

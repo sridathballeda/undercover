@@ -172,11 +172,11 @@ The queue instructions: list the waiting claims; write a to-do list with one ite
 
 **Why this way:** the to-do list goes on the queue page, as the brief asks, because that's where the team watches the run as a whole. The steps panel already shows what the agent read, so the claim page needs no new panel for it.
 
-- [ ] Vitest tests, with the API stubbed: the run panel renders each to-do status, the cap, working and finished, and the summary; it picks up a change at the next poll; and the page says when the agent hasn't run yet. The queue shows five counts, and the activity panel shows a `failure` step with its error.
-- [ ] An end-to-end test stands in for the agent through the API, in the shared run: with the queue page open, it writes a to-do list with CLM-1004 to do, then in progress, then done, and the page shows each without a reload.
-- [ ] An end-to-end test starts CLM-1005 and fails it twice, with its page open. The page shows both `failure` steps and Left for a handler, and the queue shows Left for a handler on its row.
-- [ ] In the browser, with the Playwright MCP server, the run panel, the new badge and the `failure` steps match `docs/BRAND.md`, light and dark.
-- [ ] `npm run check` passes.
+- [x] Vitest tests, with the API stubbed: the run panel renders each to-do status, the cap, working and finished, and the summary; it picks up a change at the next poll; and the page says when the agent hasn't run yet. The queue shows five counts, and the activity panel shows a `failure` step with its error.
+- [x] An end-to-end test stands in for the agent through the API, in the shared run: with the queue page open, it writes a to-do list with CLM-1004 to do, then in progress, then done, and the page shows each without a reload.
+- [x] An end-to-end test starts CLM-1005 and fails it twice, with its page open. The page shows both `failure` steps and Left for a handler, and the queue shows Left for a handler on its row.
+- [x] In the browser, with the Playwright MCP server, the run panel, the new badge and the `failure` steps match `docs/BRAND.md`, light and dark. (Checked from screenshots taken with Playwright's Chromium, light and dark, as in the pilot, because the Playwright MCP server isn't loaded in this session.)
+- [x] `npm run check` passes.
 
 ## Phase 6: A live trial and the documents
 

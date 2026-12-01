@@ -25,10 +25,11 @@ const queue = [
     payout: 0,
   },
   { ...summary, claim_id: "CLM-1004", status: "waiting_for_sign_off" },
+  { ...summary, claim_id: "CLM-1005", status: "left_for_handler" },
 ];
 
 it("shows the queue with where each claim stands", async () => {
-  stubApi({ "GET /api/claims": queue });
+  stubApi({ "GET /api/claims": queue, "GET /api/runs/latest": null });
   renderAt("/");
   expect(
     await screen.findByRole("heading", { name: "Claims queue" }),
@@ -39,9 +40,10 @@ it("shows the queue with where each claim stands", async () => {
     "1",
   );
   expect(screen.getByTestId("count-decided").textContent).toBe("2");
+  expect(screen.getByTestId("count-left_for_handler").textContent).toBe("1");
 
   const rows = screen.getAllByRole("row").slice(1);
-  expect(rows).toHaveLength(4);
+  expect(rows).toHaveLength(5);
   const first = within(rows[0]);
   expect(
     first.getByRole("link", { name: "CLM-1001" }).getAttribute("href"),
@@ -54,6 +56,7 @@ it("shows the queue with where each claim stands", async () => {
   expect(rows[1].textContent).toContain("Approved $1,250.00");
   expect(rows[2].textContent).toContain("Declined");
   expect(within(rows[3]).getByText("Waiting for sign-off")).toBeDefined();
+  expect(within(rows[4]).getByText("Left for a handler")).toBeDefined();
 });
 
 it("shows a message while the queue loads", () => {

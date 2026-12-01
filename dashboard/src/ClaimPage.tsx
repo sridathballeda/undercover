@@ -137,7 +137,11 @@ function DecisionPanel({ claim }: Readonly<{ claim: Claim }>) {
           {decision.decision === "approve" && <Payout claim={claim} />}
         </>
       ) : (
-        <p className="muted">The agent hasn't decided this claim yet.</p>
+        <p className="muted">
+          {claim.status === "left_for_handler"
+            ? "The agent couldn't decide this claim after two tries, so it's left for a handler."
+            : "The agent hasn't decided this claim yet."}
+        </p>
       )}
     </section>
   );

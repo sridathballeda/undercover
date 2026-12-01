@@ -1,6 +1,6 @@
 # Status
 
-The claims pilot is built: all six phases of `docs/PLAN.md` are done. The harness (`docs/HARNESS.md`) is being built from `docs/PLAN_HARNESS.md`: Phases 1 to 4 of 6 are done.
+The claims pilot is built: all six phases of `docs/PLAN.md` are done. The harness (`docs/HARNESS.md`) is being built from `docs/PLAN_HARNESS.md`: Phases 1 to 5 of 6 are done.
 
 After pulling this, run `npm run seed`: the database has new tables and columns.
 
@@ -12,11 +12,11 @@ After pulling this, run `npm run seed`: the database has new tables and columns.
 - `agent/` (harness Phase 3): the claim agent, LangChain's `create_agent` on OpenRouter with `deepseek/deepseek-v4.1-flash` at low reasoning effort, or `MODEL_NAME`, with a 2-minute timeout per model call. Its system prompt is the claim instructions followed by the contents of the policy wording and the claims manual; it looks up their text with `search_documents` and `read_section`. Its other tools are `get_claim`, `get_policy`, `get_claim_history`, `record_decision` and `pay_claim`, and the backend's refusals go back to the model as text. `ModelRetryMiddleware` and `ToolRetryMiddleware` retry a failed call twice with backoff, and `ModelCallLimitMiddleware` stops a claim agent after 25 model calls. `work_claim(run_id, claim_id)` (in `agent/claim_agent.py`) starts the claim, runs a new claim agent on it, posts every step to the claim, and returns one line built from the backend's record; a claim that fails, or whose agent stops without a decision, goes to `fail_claim`. `run_claim(claim_id)` works one named claim in a run of its own. `agent/api.py` holds the backend client, the model and the retries. It never imports the backend.
 - The queue agent (harness Phase 4, `agent/queue_agent.py`): `run_queue(max_claims)` starts a run and a queue agent with three tools: `list_waiting_claims`, `write_todos` (the whole to-do list, stored on the run) and `work_claim`, which hands a claim to a new claim agent and returns its one line. `FinishCheck`, an `after_model` middleware, sends the agent back to work, up to three times, if it tries to finish while waiting claims are still within the run's cap. Its last reply is stored as the run's summary.
 - `dashboard/`: React, Vite and TypeScript with react-router, in the UnderCover brand, light and dark.
-  - The queue: a count for each status and every claim with where it stands.
-  - A claim: the story, the items, the documents, the agent's decision with its reason, section, sign-off and payment, the agent's activity step by step, the policy with its limits and the claim history. A claim waiting for sign-off has a sign-off panel: the handler picks their name (there's no sign-in) and signs off, which pays the claim.
+  - The queue: a count for each status, including Left for a handler, the agent's latest run (when it started, its cap, its to-do list with each item's status as it goes, and its summary, rendered as Markdown, once it finishes), and every claim with where it stands.
+  - A claim: the story, the items, the documents, the agent's decision with its reason, section, sign-off and payment, the agent's activity step by step, including each search and section it read and any failure in the alert style, the policy with its limits and the claim history. A claim waiting for sign-off has a sign-off panel: the handler picks their name (there's no sign-in) and signs off, which pays the claim.
   - The instructions: the instructions for running the queue and for working a claim, and the contents of the two documents the agent looks up, read only.
-  - The queue and the claim page poll the backend every two seconds.
-- `e2e/`: Playwright tests of the queue, a claim, the agent's steps, sign-off, the instructions page and the brand's backgrounds. They stand in for the agent through the API, in one run that a setup project starts before the tests, and run on their own backend (port 8001), database (`e2e/undercover-e2e.db`, rebuilt each run) and dashboard (port 5174), so they never touch the dev database.
+  - The queue, the run and the claim page poll the backend every two seconds.
+- `e2e/`: Playwright tests of the queue, a claim, the agent's steps, sign-off, the run's to-do list, a claim failing twice, the instructions page and the brand's backgrounds. They stand in for the agent through the API, in one run that a setup project starts before the tests, and run on their own backend (port 8001), database (`e2e/undercover-e2e.db`, rebuilt each run) and dashboard (port 5174), so they never touch the dev database.
 
 ## How to run it
 

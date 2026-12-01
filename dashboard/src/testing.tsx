@@ -73,7 +73,9 @@ export const claim: Claim = {
     },
   ],
   status: "waiting",
+  run_id: null,
   thread_id: null,
+  tries: 0,
   decision: null,
   sign_off: null,
   payment: null,
@@ -82,7 +84,9 @@ export const claim: Claim = {
 export const approved: Claim = {
   ...claim,
   status: "decided",
+  run_id: "run-1",
   thread_id: "thread-1",
+  tries: 1,
   decision: {
     decision: "approve",
     payout: 420,

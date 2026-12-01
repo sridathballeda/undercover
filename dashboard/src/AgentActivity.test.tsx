@@ -107,3 +107,30 @@ it("updates the queue as claims change", async () => {
     expect(screen.getByTestId("count-in_progress").textContent).toBe("1");
   });
 });
+
+it("shows a failure and a claim left for a handler", async () => {
+  stubApi({
+    ...claimRoutes({ ...claim, status: "left_for_handler", tries: 2 }),
+    "GET /api/claims/CLM-1001/steps": [
+      step(1, "message", "Starts", "Try 2 in run run-1"),
+      step(
+        2,
+        "failure",
+        "Fails twice, left for a handler",
+        "TimeoutError: The model took too long to reply.",
+      ),
+    ],
+  });
+  renderAt("/claims/CLM-1001");
+  const failure = await screen.findByText("Fails twice, left for a handler");
+  expect(failure.closest("li")?.className).toBe("step failure");
+  expect(
+    activity().getByText("TimeoutError: The model took too long to reply."),
+  ).toBeDefined();
+  expect(
+    screen.getByText(
+      "The agent couldn't decide this claim after two tries, so it's left for a handler.",
+    ),
+  ).toBeDefined();
+  expect(screen.getAllByText("Left for a handler").length).toBeGreaterThan(0);
+});

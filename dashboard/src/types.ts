@@ -1,5 +1,9 @@
 export type Status =
-  "waiting" | "in_progress" | "waiting_for_sign_off" | "decided";
+  | "waiting"
+  | "in_progress"
+  | "waiting_for_sign_off"
+  | "decided"
+  | "left_for_handler";
 
 export type DecisionKind = "approve" | "decline" | "refer";
 
@@ -61,7 +65,9 @@ export interface Claim {
   amount_claimed: number;
   documents: ClaimDocument[];
   status: Status;
+  run_id: string | null;
   thread_id: string | null;
+  tries: number;
   decision: Decision | null;
   sign_off: SignOff | null;
   payment: Payment | null;
@@ -113,7 +119,7 @@ export interface PreviousClaim {
 export interface Step {
   step_id: number;
   thread_id: string;
-  kind: "message" | "tool_call" | "tool_result";
+  kind: "message" | "tool_call" | "tool_result" | "failure";
   label: string;
   detail: string;
   created_at: string;
@@ -136,4 +142,21 @@ export interface DocumentContents {
   title: string;
   version: string;
   sections: { number: string; title: string }[];
+}
+
+export type TodoStatus = "to_do" | "in_progress" | "done" | "left_for_handler";
+
+export interface Todo {
+  content: string;
+  status: TodoStatus;
+}
+
+export interface Run {
+  run_id: string;
+  max_claims: number;
+  started_at: string;
+  finished_at: string | null;
+  summary: string | null;
+  todos: Todo[];
+  waiting_within_cap: string[];
 }

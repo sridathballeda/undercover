@@ -6,6 +6,7 @@ import type {
   Instructions,
   Policy,
   PreviousClaim,
+  Run,
   Step,
 } from "./types";
 
@@ -26,6 +27,7 @@ export const api = {
   history: (customerId: string) =>
     request<PreviousClaim[]>(`/api/customers/${customerId}/claims`),
   handlers: () => request<Handler[]>("/api/handlers"),
+  latestRun: () => request<Run | null>("/api/runs/latest"),
   instructions: () => request<Instructions>("/api/instructions"),
   documents: () => request<DocumentContents[]>("/api/documents"),
   signOff: (claimId: string, handlerId: string) =>

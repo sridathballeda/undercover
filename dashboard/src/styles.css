@@ -164,13 +164,24 @@ a {
   background: var(--coral);
 }
 
-.badge.decided {
+.badge.decided,
+.badge.done {
   background: var(--sea-green);
+}
+
+.badge.to_do {
+  background: var(--cerulean);
+  color: #ffffff;
+}
+
+.badge.left_for_handler {
+  background: var(--raspberry);
+  color: #ffffff;
 }
 
 .counts {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1rem;
   margin: 1.25rem 0;
 }
@@ -367,13 +378,45 @@ dl.facts + table {
   overflow: auto;
 }
 
-.step.refused {
+.step.refused,
+.step.failure {
   background: var(--raspberry);
   color: #ffffff;
 }
 
-.step.refused .time {
+.step.refused .time,
+.step.failure .time {
   color: #ffffff;
+}
+
+.run {
+  margin-bottom: 1.25rem;
+}
+
+.todos {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  gap: 0.5rem 1.25rem;
+}
+
+.todo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.todo .badge {
+  flex: none;
+}
+
+.summary {
+  background: var(--well);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
 }
 
 .sign-off {

@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { api } from "./api";
 import { DECISION_LABELS, STATUSES, date, money, sentence } from "./format";
+import { RunPanel } from "./RunPanel";
 import { Problem, StatusBadge } from "./StatusBadge";
 import type { ClaimSummary } from "./types";
 import { POLL_MS, useData } from "./useData";
@@ -36,6 +37,7 @@ export function QueuePage() {
           </div>
         ))}
       </section>
+      <RunPanel />
       <section className="panel">
         <table>
           <thead>

@@ -14,7 +14,11 @@ function readable(detail: string): string {
 }
 
 function StepBody({ step }: Readonly<{ step: Step }>) {
-  if (step.kind === "message" || step.label === "Refused")
+  if (
+    step.kind === "message" ||
+    step.kind === "failure" ||
+    step.label === "Refused"
+  )
     return (
       <div>
         <strong>{step.label}</strong>
