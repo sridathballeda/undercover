@@ -105,13 +105,13 @@ The rules on writes, with refusals as 409 and invalid inputs as 422 as before:
 
 **Why now:** the claim agent in Phase 3 needs these to look things up, and they're simple to test on their own.
 
-- [ ] `GET /api/documents` returns the policy wording (version 2026.1, 12 sections, "1. Your plan" to "12. Definitions") and the claims manual (version 2026.2, 14 sections, "1. Purpose and scope" to "14. Records").
-- [ ] `GET /api/documents/claims_manual/sections/9` returns "Repeat claims", with the rule on a third claim within 12 months and nothing from section 10. `GET /api/documents/policy_wording/sections/3` returns "Trip Delay".
-- [ ] An unknown document or section returns 404 with a plain message, and an empty query returns 422.
-- [ ] Searching for "monkey" returns the manual's section 7, Interpretation notes, with its paragraph on wild animals. "meals without receipts" puts the manual's section 10 first, and "third claim within 12 months" puts the manual's section 9 first.
-- [ ] A search with no matches returns an empty list.
-- [ ] `git grep -n evals -- backend agent` finds nothing.
-- [ ] `npm run check` passes.
+- [x] `GET /api/documents` returns the policy wording (version 2026.1, 12 sections, "1. Your plan" to "12. Definitions") and the claims manual (version 2026.2, 14 sections, "1. Purpose and scope" to "14. Records").
+- [x] `GET /api/documents/claims_manual/sections/9` returns "Repeat claims", with the rule on a third claim within 12 months and nothing from section 10. `GET /api/documents/policy_wording/sections/3` returns "Trip Delay".
+- [x] An unknown document or section returns 404 with a plain message, and an empty query returns 422.
+- [x] Searching for "monkey" returns the manual's section 7, Interpretation notes, with its paragraph on wild animals. "meals without receipts" puts the manual's section 10 first, and "third claim within 12 months" puts the manual's section 9 first.
+- [x] A search with no matches returns an empty list.
+- [x] `git grep -n evals -- backend agent` finds nothing.
+- [x] `npm run check` passes.
 
 ## Phase 3: The instructions and the claim agent
 

@@ -189,6 +189,32 @@ class PolicyWording(BaseModel):
     text: str
 
 
+class SectionTitle(BaseModel):
+    number: str
+    title: str
+
+
+class DocumentContents(BaseModel):
+    document_id: str
+    title: str
+    version: str
+    sections: list[SectionTitle]
+
+
+class Section(BaseModel):
+    document_id: str
+    number: str
+    title: str
+    text: str
+
+
+class SearchResult(BaseModel):
+    document_id: str
+    number: str
+    title: str
+    paragraphs: list[str]
+
+
 TodoStatus = Literal["to_do", "in_progress", "done", "left_for_handler"]
 
 

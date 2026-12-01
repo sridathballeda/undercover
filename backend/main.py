@@ -8,13 +8,14 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Any
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Query
 
-from backend import db
+from backend import db, documents
 from backend.models import (
     Claim,
     ClaimSummary,
     Decision,
+    DocumentContents,
     Handler,
     Instructions,
     NewDecision,
@@ -31,6 +32,8 @@ from backend.models import (
     PolicyWording,
     PreviousClaim,
     Run,
+    SearchResult,
+    Section,
     SignOff,
     StartClaim,
     Step,
@@ -471,6 +474,24 @@ def finish_run(run_id: str, finish: NewSummary, connection: Db) -> Run:
             (db.now(), finish.summary, run_id),
         )
     return load_run(connection, run_id)
+
+
+@app.get("/api/documents", operation_id="list_documents")
+def list_documents() -> list[DocumentContents]:
+    """List the policy wording and the claims manual with their contents."""
+    return [documents.contents(document_id) for document_id in documents.DOCUMENTS]
+
+
+@app.get("/api/documents/search", operation_id="search_documents")
+def search_documents(query: Annotated[str, Query(min_length=1)]) -> list[SearchResult]:
+    """Find the sections of the documents that best match some words."""
+    return documents.search(query)
+
+
+@app.get("/api/documents/{document_id}/sections/{number}", operation_id="read_section")
+def read_section(document_id: str, number: str) -> Section:
+    """Read one section of the policy wording or the claims manual."""
+    return documents.section(document_id, number)
 
 
 @app.get("/api/instructions", operation_id="get_instructions")
