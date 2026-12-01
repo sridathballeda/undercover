@@ -151,15 +151,15 @@ The queue instructions: list the waiting claims; write a to-do list with one ite
 
 **Why this way:** see decisions 1, 3, 4 and 6.
 
-- [ ] A stub-model test of a run capped at 2: the queue agent lists the waiting claims, writes a to-do list of two items, works both, ticks them off and finishes with a summary. `GET /api/runs/latest` shows the list as last written, both done, and the summary. The other 23 claims are `waiting`.
-- [ ] In that run, each claim's steps are on that claim, the second claim agent's first model call holds only its system prompt and its own claim, and the queue agent's `work_claim` results are the one-line reports.
-- [ ] In a run capped at 1, a second `work_claim` returns the backend's refusal as its line, and that claim stays `waiting` with no steps.
-- [ ] A claim whose model fails doesn't stop the run: the queue agent works the next claim, then tries the failed one again, which is decided on its second try.
-- [ ] A claim that fails twice is `left_for_handler`, its to-do item is marked left for a handler, and the run finishes with a summary.
-- [ ] The check for missed claims: a queue agent that tries to finish after one claim of a run capped at 2 gets a message naming the waiting claims, works another and then finishes. One that keeps trying to finish is let go after three reminders.
-- [ ] `uv run -m agent --max 5` runs the queue agent with a cap of 5, and `uv run -m agent` with a cap of the number of waiting claims. Each prints the claims' lines and the summary.
-- [ ] Live, after `npm run seed` and with the backend running: `uv run -m agent --max 5` on DeepSeek works five claims, prints five lines and a summary, and leaves 20 claims `waiting`. `GET /api/runs/latest` shows a to-do list with all five items done or left for a handler.
-- [ ] `npm run check` passes.
+- [x] A stub-model test of a run capped at 2: the queue agent lists the waiting claims, writes a to-do list of two items, works both, ticks them off and finishes with a summary. `GET /api/runs/latest` shows the list as last written, both done, and the summary. The other 23 claims are `waiting`.
+- [x] In that run, each claim's steps are on that claim, the second claim agent's first model call holds only its system prompt and its own claim, and the queue agent's `work_claim` results are the one-line reports.
+- [x] In a run capped at 1, a second `work_claim` returns the backend's refusal as its line, and that claim stays `waiting` with no steps.
+- [x] A claim whose model fails doesn't stop the run: the queue agent works the next claim, then tries the failed one again, which is decided on its second try.
+- [x] A claim that fails twice is `left_for_handler`, its to-do item is marked left for a handler, and the run finishes with a summary.
+- [x] The check for missed claims: a queue agent that tries to finish after one claim of a run capped at 2 gets a message naming the waiting claims, works another and then finishes. One that keeps trying to finish is let go after three reminders.
+- [x] `uv run -m agent --max 5` runs the queue agent with a cap of 5, and `uv run -m agent` with a cap of the number of waiting claims. Each prints the claims' lines and the summary.
+- [x] Live, after `npm run seed` and with the backend running: `uv run -m agent --max 5` on DeepSeek works five claims, prints five lines and a summary, and leaves 20 claims `waiting`. `GET /api/runs/latest` shows a to-do list with all five items done or left for a handler. (It took the five oldest claims, CLM-1001, 1008, 1011, 1018 and 1010, in about two and a half minutes. The first run marked the referred CLM-1018 left for a handler and miscounted the approvals in its summary, so the queue instructions now say a referral is a decision and the summary counts from the lines `work_claim` returns. The rerun marked all five done and its counts added up.)
+- [x] `npm run check` passes.
 
 ## Phase 5: The dashboard
 

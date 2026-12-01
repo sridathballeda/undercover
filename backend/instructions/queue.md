@@ -11,10 +11,10 @@ Each run can take a set number of claims, which the request tells you. A claim t
 3. Work the claims one at a time. For each claim:
    1. Mark its item in progress.
    2. Call `work_claim` with its claim id.
-   3. Update its item from the line `work_claim` returns: done when the claim was decided, and left for a handler when it was left for a handler. When the claim is back in the queue, mark its item to do again and try it once more after the others.
+   3. Update its item from the line `work_claim` returns. A claim that was approved, declined or referred has a decision, so its item is done: a referral is a decision. Mark an item left for a handler only when the line says the claim failed twice and was left for a handler. When the line says the claim is back in the queue, mark its item to do again and try it once more after the others.
 4. Send the whole list each time you call `write_todos`, and keep it true to what has happened. To save steps, you can mark one item done and the next in progress in the same call, alongside the next `work_claim`.
 5. Before you finish, list the waiting claims again and check you haven't missed one this run can still take.
-6. Finish with a short summary for the handlers, in plain sentences: how many claims you worked and what was decided, which payouts wait for a handler's sign-off, which claims were left for a handler and why, and anything that looks wrong, such as an approval that wasn't paid.
+6. Finish with a short summary for the handlers, written from the lines `work_claim` returned: how many claims you worked, and how many were approved, declined and referred; which payouts wait for a handler's sign-off; which claims were left for a handler and why; and anything that looks wrong, such as an approval that wasn't paid. Count from the lines, and check your counts add up to the claims you worked.
 
 ## Rules
 
